@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+</head>
+<body>
+
+<h2>User Profile</h2>
+
+<button onclick="getProfile()">Load Profile</button>
+
+<pre id="data"></pre>
+
+<script>
+
+async function getProfile(){
+
+let token=localStorage.getItem("token");
+
+let response=await fetch("/users/me",{
+
+headers:{
+Authorization:"Bearer "+token
+}
+
+});
+
+let data=await response.json();
+
+document.getElementById("data").innerHTML=JSON.stringify(data,null,4);
+
+}
+
+</script>
+
+</body>
+</html>
